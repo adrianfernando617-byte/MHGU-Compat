@@ -38,6 +38,7 @@ hunter-state encoder address in MHGURecomp / gu-native and wiring the hooks.
 - [x] Mapping table format (`mappings/*.ini`)
 - [x] Netcode research notes (`docs/NETCODE-NOTES.md`)
 - [x] Plugin skeleton (`src/`)
+- [x] **Motion logger diagnostic plugin** — built, in `tools/motionlog/`: capture native motion ids by playing each move once (see its README)
 - [ ] Locate hunter-action sync encoder in MHGURecomp
 - [ ] Locate hunter-action sync encoder in gu-native
 - [ ] Wire hooks + fallback rewrite
