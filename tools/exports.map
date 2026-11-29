@@ -1,0 +1,4 @@
+{
+ global: forge_onLoad; forge_onInit;
+ local: *;
+};
