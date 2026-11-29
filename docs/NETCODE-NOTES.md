@@ -53,6 +53,16 @@ Implications:
    **action/state IDs** the remote client resolves locally. This is exactly the
    layer MHGU-Compat rewrites.
 
+## Vanilla motion data facts (from the user's own game files, 1.4.0)
+
+Verified from the local romfs (`arc/player/quest/w13.arc`, Build ID matches FB08F1D2...):
+
+- ARC format (matches gu-native `runtime/arcmerge.c`): header 12 B (`ARC\0`, u16 version=17, u16 count), entries 80 B (`name[64]`, type, csize, size+flags, offset), blobs zlib-compressed
+- Motion LMTs: `player\mot\w13\w13` = **256 motions**, `player\mot\w13\w13_sa` = **154**, `weapon\bug\mot\bug` = **41**; kinsect feed lives with the IG motions
+- Command FSMs (`XFS` databases with columns `act_st/act_no/act_param/cmd_type/cmd_param0-3`) live in `w13_m*.arc` (one per style), paths `player\cmd\w13\plcmd_w13_0x0010_005a`
+- The mod's custom motions occupy ids **5230-5251**, immediately after the vanilla w13 id range (which ends ≤ 5229); the mod invokes native motion **5102** (aerial recovery) via the native motion function
+- No static global id→LMT table was found in `main` (motion ids are resolved at runtime); ids like FN_MOTION=0x73a1dc used by mods are **translated-function addresses in the Recomp runtime**, not ARM function entries (the ARM image has no BL callers there)
+
 ## Targets to locate (RE TODO)
 
 For each port (MHGURecomp, gu-native):
