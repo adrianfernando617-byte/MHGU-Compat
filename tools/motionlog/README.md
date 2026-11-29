@@ -25,11 +25,15 @@ hooked the same function, the original-word check accepts the trampoline state.
 
 ## Capture session (Insect Glaive native table)
 
-1. Log in, training area (or any hub), equip the Insect Glaive
-2. Perform each move once (draw, ground combo, vault, aerial attacks, mount
-   finishers, kinsect commands, hunting arts...)
-3. Close the game, open `log.txt` next to the executable, filter
-   `[mhgu-compat] motion`
+GU has no training area — use the Gathering Hub for everything playable on
+the ground (draw, ground combo, kinsect commands, hunting arts), and a quick
+Village quest for the moves that need a monster (vault, aerial attacks, mount
+finisher).
+
+1. Gathering Hub, equip the Insect Glaive: do every ground move once
+2. Post a quick Village quest: vault + every aerial move + mount finisher
+3. Close the game, open `log.txt` next to the executable (gu-native: next to
+   `MHGU.exe`), filter `[mhgu-compat] motion`
 4. Send the filtered lines (or the whole log) to the MHGU-Compat maintainers —
    or paste them into a new issue at
    https://github.com/adrianfernando617-byte/MHGU-Compat/issues
