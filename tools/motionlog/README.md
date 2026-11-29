@@ -25,14 +25,15 @@ hooked the same function, the original-word check accepts the trampoline state.
 
 ## Capture session (Insect Glaive native table)
 
-GU has no training area — use the Gathering Hub for everything playable on
-the ground (draw, ground combo, kinsect commands, hunting arts), and a quick
-Village quest for the moves that need a monster (vault, aerial attacks, mount
-finisher).
+GU only lets you draw your weapon during quests — never in hubs — so the
+whole capture happens inside ONE easy Village quest (Great Maccau works well).
 
-1. Gathering Hub, equip the Insect Glaive: do every ground move once
-2. Post a quick Village quest: vault + every aerial move + mount finisher
-3. Close the game, open `log.txt` next to the executable (gu-native: next to
+1. Post the quest, equip the Insect Glaive
+2. Ground: draw, full X/A combo, spin, kinsect mark/fire/retrieve, all three
+   extract colors, all three Hunter Arts
+3. Aerial: vault, every aerial attack, air dodges, mount finisher
+4. Quest result doesn't matter (complete or fail — the log is the same)
+5. Close the game, open `log.txt` next to the executable (gu-native: next to
    `MHGU.exe`), filter `[mhgu-compat] motion`
 4. Send the filtered lines (or the whole log) to the MHGU-Compat maintainers —
    or paste them into a new issue at
