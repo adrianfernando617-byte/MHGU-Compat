@@ -54,15 +54,17 @@ static uint32_t logged_count;
 static void motion_log(Cpu *c) {
     uint32_t pl = c->r[0];
     uint32_t id = c->r[2];
+    if (id == 0xFFFF) return;   /* sentinel: stop/none */
     uint32_t *args = (uint32_t *)(uintptr_t)c->r[13];
-    float frame = 0.f, rate = 0.f;
-    if (args) { frame = *(const float *)(args + 1); rate = *(const float *)(args + 2); }
+    uint32_t a0 = 0, a1 = 0, a2 = 0, a3 = 0;
+    if (args) { a0 = args[0]; a1 = args[1]; a2 = args[2]; a3 = args[3]; }
     uint32_t cls = pl ? LD32(pl) : 0;
     uint32_t wep = pl ? LD32(pl + 0x23a0) : 0;
     if (cls == IG_PLAYER_VT) {
         ++logged_count;
-        host.log("[mhgu-compat] motion pl=%08x cls=%08x wep=%08x id=%u frame=%.1f rate=%.3f\n",
-                 pl, cls, wep, id, frame, rate);
+        /* raw stack words: exact frame/rate arg position varies by caller */
+        host.log("[mhgu-compat] motion id=%u pl=%08x wep=%08x r1=%u r3=%u args=[%08x %08x %08x %08x]\n",
+                 id, pl, wep, c->r[1], c->r[3], a0, a1, a2, a3);
     }
 }
 
