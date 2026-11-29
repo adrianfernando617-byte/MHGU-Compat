@@ -17,17 +17,31 @@ published mod documentation (READMEs/changelogs) — verify against disassembly.
   layer. gu-native additionally runs community hub servers with matchmaking keys,
   and advertises crossplay with emulators.
 
-## Known custom-transport precedent (MHWI Insect Glaive mod v62+)
+## CONFIRMED: custom-transport precedent (MHWI Insect Glaive mod, source v65)
 
-From the v62 changelog (author's Google Drive package):
+Verified directly from the mod's own source package (MHWI虫棍v1.6源码.zip, `recomp-v65/`):
 
-> Send to teammates in the same Recomp room: insect glaive action number, frame
-> progress, playback speed and facing. The receiving end plays hunter/weapon pose
-> independently. Covers World jump slash, jumping advancing slash, dancing jumps,
-> aerial dodge, dive spike, clutch claw and feed-bug actions.
-> "Uses Recomp's existing room connection, no extra port configuration."
-> Log marker: `[IG visual net] peer` — messages received from teammates.
-> Scope: visual only; position and damage remain on the native path.
+- `remote_animation.h` — visual-only protocol on Recomp's virtual local-play network:
+  - UDP port `49731` (`IG_VISUAL_PORT`); the companion art mod (强化急袭斩) uses `49732`
+  - Packet (60 bytes): `magic, mod, version, session, sequence, slot, area, motion, epoch, frame(float), rate(float), q[4](float)`
+  - It patches the *remote* hunter's motion via the native motion function (`FN_MOTION = 0x73a1dc`), weapon-grip bones, and playback rate — position/damage stay native
+  - Synced motions whitelist: `5230, 5232, 5236-5239, 5241-5243, 5244-5251` — the mod's custom motion range sits at **5230+** in the replaced `w13.arc`
+
+Modded motion IDs → move names (from the mod's own defines):
+
+| Motion | Define | Move |
+|---|---|---|
+| 5230 | `MOTION_CLAW_DIVE` | clutch claw dive |
+| 5232 | `MOTION_CLAW_REEL` | claw reel |
+| 5236-5239 | `DODGE_MOTION_F/R/L/B` | World air dodges |
+| 5241 | `MOTION_CLAW_ATTACK` | claw attack (attached) |
+| 5242 | `MOTION_CLAW_RELEASE` | claw release |
+| 5243 | `CHARGE_MOTION` | kinsect feed/charge ("World306 → 5243") |
+| 5244/5245 | `SLASH_PLAIN/RED_MOTION` | World jump slash (plain/red) |
+| 5246/5247 | `ADVANCE_PLAIN/RED_MOTION` | jumping advancing slash (plain/red; "World159/194 → GU aerial A") |
+| 5248 | `DANCE_MOTION` | dancing jumps (舞踏跳跃) |
+| 5249 | `AERIAL_FALL_MOTION` | aerial fall |
+| 5250/5251 | `AIR_MOTION`/`LAND_MOTION` | airborne balance / landing |
 
 Implications:
 
